@@ -649,14 +649,14 @@ def _fmt_days(value: float | None) -> str:
 def _fill_color(record: Mapping[str, Any]) -> str:
     status = record.get("status")
     if status == "locked":
-        return "#ef4444"
+        return "#e3262f"
     if status == "near_expiry":
-        return "#fb923c"
+        return "#fe6e00"
     if status in ("high_fill",) or float(record.get("fill_rate", 0.0)) > 85:
         return "#f59e0b"
     if status == "empty":
-        return "#475569"
-    return "#14b8a6"
+        return "#a8a29e"
+    return "#16a34a"
 
 
 def _render_inspector(record: Mapping[str, Any]) -> str:
@@ -777,29 +777,29 @@ def _render_defs() -> str:
     return """
     <defs>
       <linearGradient id="floorGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#101a2d"/>
-        <stop offset="55%" stop-color="#0b1322"/>
-        <stop offset="100%" stop-color="#080e19"/>
+        <stop offset="0%" stop-color="#fff8e6"/>
+        <stop offset="55%" stop-color="#fef0d2"/>
+        <stop offset="100%" stop-color="#fbe4b8"/>
       </linearGradient>
       <linearGradient id="dockGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#123047"/>
-        <stop offset="100%" stop-color="#0d1d30"/>
+        <stop offset="0%" stop-color="#bfe6fb"/>
+        <stop offset="100%" stop-color="#8fd2f5"/>
       </linearGradient>
       <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#123244"/>
-        <stop offset="100%" stop-color="#0e2030"/>
+        <stop offset="0%" stop-color="#ffe59a"/>
+        <stop offset="100%" stop-color="#febf03"/>
       </linearGradient>
       <linearGradient id="overflowGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f59e0b"/>
-        <stop offset="100%" stop-color="#14b8a6"/>
+        <stop offset="0%" stop-color="#fe6e00"/>
+        <stop offset="100%" stop-color="#fe308a"/>
       </linearGradient>
       <marker id="routeArrow" viewBox="0 0 10 10" refX="8.5" refY="5"
               markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#2dd4bf"/>
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#fe308a"/>
       </marker>
       <marker id="overflowArrow" viewBox="0 0 10 10" refX="8.5" refY="5"
               markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#14b8a6"/>
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#fe6e00"/>
       </marker>
       <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
         <feGaussianBlur stdDeviation="2.2" result="blur"/>
@@ -1150,7 +1150,7 @@ def _render_bin(
         filled_h = max(0.012, bar_h * fill_rate / 100.0)
         parts.append(
             f'<rect x="0.345" y="{bar_track_y:.3f}" width="0.040" height="{bar_h:.3f}" '
-            f'rx="0.014" fill="rgba(7,11,18,0.78)" stroke="rgba(148,163,184,0.28)" '
+            f'rx="0.014" fill="rgba(255,253,248,0.92)" stroke="rgba(10,10,11,0.55)" '
             f'stroke-width="0.006"/>'
         )
         parts.append(
@@ -1932,6 +1932,245 @@ _COMPONENT_CSS = """
     @media (max-width: 860px) {
       .inspector { flex-basis: 250px; width: 250px; }
     }
+
+    /* ====================================================================
+       Playground theme overrides (cream canvas, ink borders, candy colors)
+       ==================================================================== */
+    html, body {
+      color: #0a0a0b;
+      font-family: "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .iso-shell {
+      border-radius: 24px;
+      border: 2px solid #0a0a0b;
+      background:
+        radial-gradient(700px 300px at 8% -10%, rgba(254, 191, 3, 0.32), transparent 62%),
+        radial-gradient(600px 280px at 96% 0%, rgba(114, 198, 242, 0.34), transparent 60%),
+        linear-gradient(145deg, #fffdf8 0%, #fef5e6 60%, #fdebd0 100%);
+      box-shadow: 0 6px 0 #0a0a0b;
+    }
+    .iso-toolbar {
+      border-bottom: 2px solid #0a0a0b;
+      background: #fffdf8;
+    }
+    .iso-eyebrow {
+      align-self: flex-start;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #febf03;
+      border: 2px solid #0a0a0b;
+      color: #0a0a0b;
+      font-family: "Press Start 2P", "Courier New", monospace;
+      font-size: 7.5px;
+      letter-spacing: 0;
+      line-height: 1.5;
+    }
+    .iso-title-line {
+      color: #0a0a0b;
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+    .store-chip {
+      color: #0a0a0b;
+      background: #72c6f2;
+      border: 2px solid #0a0a0b;
+      box-shadow: 0 2px 0 #0a0a0b;
+      font-weight: 800;
+      padding: 2px 9px;
+    }
+    .layer-btn {
+      background: #ffffff;
+      color: #0a0a0b;
+      border: 2px solid #0a0a0b;
+      box-shadow: 0 2px 0 #0a0a0b;
+      font-weight: 800;
+    }
+    .layer-btn:hover {
+      color: #0a0a0b;
+      background: #feefc0;
+      border-color: #0a0a0b;
+      transform: translate(-1px, -1px);
+      box-shadow: 0 3px 0 #0a0a0b;
+    }
+    .layer-btn.active {
+      color: #0a0a0b;
+      background: #febf03;
+      border-color: #0a0a0b;
+      box-shadow: 0 3px 0 #fe308a;
+    }
+    .iso-canvas {
+      background: #fffdf8;
+      border: 2px solid #0a0a0b;
+      border-radius: 16px;
+    }
+    .iso-canvas::after {
+      box-shadow: none;
+      border-radius: 16px;
+    }
+    .iso-legend {
+      border: 2px solid #0a0a0b;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.95);
+      color: #0a0a0b;
+      box-shadow: 0 2px 0 #0a0a0b;
+      padding: 6px 11px;
+      font-weight: 800;
+    }
+    .inspector {
+      background: #ffffff;
+      border: 2px solid #0a0a0b;
+      border-radius: 18px;
+      box-shadow: 0 4px 0 #0a0a0b;
+      scrollbar-color: #0a0a0b transparent;
+    }
+    .inspector::-webkit-scrollbar-thumb { background: #0a0a0b; }
+    .inspector-head { border-bottom: 2px solid rgba(10, 10, 11, 0.14); }
+    .eyebrow {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #fecbe1;
+      border: 2px solid #0a0a0b;
+      color: #0a0a0b;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+    .insp-bin-id { color: #0a0a0b; font-weight: 900; font-size: 13px; }
+    .pill.active {
+      color: #0a0a0b;
+      background: #bbf451;
+      border: 2px solid #0a0a0b;
+    }
+    .pill.locked {
+      color: #ffffff;
+      background: #e3262f;
+      border: 2px solid #0a0a0b;
+      box-shadow: none;
+    }
+    .insp-item {
+      background: #fffdf8;
+      border: 2px solid rgba(10, 10, 11, 0.82);
+      border-radius: 12px;
+    }
+    .insp-item > span { color: #5b5563; font-weight: 800; }
+    .insp-item > strong { color: #0a0a0b; font-weight: 800; }
+    .insp-item > small { color: #5b5563; }
+    .meter {
+      background: #ece5d4;
+      border: 1px solid #0a0a0b;
+    }
+    .phantom-card {
+      border: 2px solid #0a0a0b;
+      border-radius: 14px;
+      background: #dff2fe;
+    }
+    .inspector-foot {
+      border-top: 2px dashed rgba(10, 10, 11, 0.25);
+      color: #5b5563;
+    }
+
+    /* --- SVG scene: bright paper floorplan ----------------------------- */
+    .iso-svg text { font-family: "Archivo", "Segoe UI", Arial, sans-serif; }
+    .floor-plane { stroke: rgba(10, 10, 11, 0.35); }
+    .aisle-guide { stroke: rgba(10, 10, 11, 0.22); }
+    .aisle-tick { stroke: rgba(10, 10, 11, 0.22); }
+    .tier-legend rect {
+      fill: rgba(255, 255, 255, 0.95);
+      stroke: #0a0a0b;
+      stroke-width: 1.2;
+    }
+    .legend-title { fill: #0a0a0b; }
+    .legend-row { fill: #27272a; }
+    .dock-wall { fill: #72c6f2; stroke: #0a0a0b; stroke-width: 1.2; }
+    .roll-line { stroke: rgba(10, 10, 11, 0.4); }
+    .dock-face { fill: #dff2fe; stroke: #0a0a0b; }
+    .dock-face.dark { fill: #b8e0f7; }
+    .dock-top { stroke: #0a0a0b; }
+    .dock-chevron { stroke: #0a0a0b; }
+    .desk-face { fill: #fedf81; stroke: #0a0a0b; }
+    .desk-face.dark { fill: #f6c94e; }
+    .desk-top { stroke: #0a0a0b; }
+    .desk-prop { fill: #fecbe1; stroke: #0a0a0b; }
+    .desk-prop.dark { fill: #f7a8cd; }
+    .desk-prop.accent { fill: #fe97c4; stroke: #0a0a0b; }
+    .desk-prop-top { fill: #ffe1ef; stroke: #0a0a0b; }
+    .desk-prop-top.accent { fill: #fe97c4; stroke: #0a0a0b; }
+    .zone-label rect { fill: #ffffff; stroke: #0a0a0b; stroke-width: 1.2; }
+    .zone-label text { fill: #0a0a0b; }
+    .desk-label rect { stroke: #0a0a0b; }
+    .rack-pad {
+      fill: rgba(254, 191, 3, 0.16);
+      stroke: rgba(10, 10, 11, 0.25);
+    }
+    .rack-upright { stroke: #52525b; }
+    .rack-upright.back { stroke: #71717a; opacity: 0.5; }
+    .rack-upright.front { stroke: #0a0a0b; opacity: 0.85; }
+    .rack-top-frame { stroke: rgba(10, 10, 11, 0.35); }
+    .rack-beam { stroke: #0a0a0b; }
+    .rack-shelf { stroke: rgba(10, 10, 11, 0.25); }
+    .rack-label rect { fill: #ffffff; stroke: #0a0a0b; stroke-width: 1.2; }
+    .rack-label text { fill: #0a0a0b; }
+    .tier-tick { fill: #5b5563; }
+    .bay-label { fill: #5b5563; }
+
+    /* --- Bins: pastel faces ------------------------------------------- */
+    .bin:hover .face { filter: brightness(1.05); }
+    .bin .face-left { fill: #fffdf8; stroke: rgba(10, 10, 11, 0.32); }
+    .bin .face-right { fill: #efe9dc; stroke: rgba(10, 10, 11, 0.26); }
+    .bin .face-top { fill: #ffffff; stroke: rgba(10, 10, 11, 0.3); }
+    .bin.healthy .face-left { fill: #d3f5ab; stroke: #15803d; stroke-width: 1.15; }
+    .bin.healthy .face-right { fill: #b6e88a; stroke: #15803d; }
+    .bin.healthy .face-top { fill: #e7fbc7; stroke: #15803d; }
+    .bin.high_fill .face-left { fill: #fedf81; stroke: #b45309; stroke-width: 1.3; }
+    .bin.high_fill .face-right { fill: #f7cd62; stroke: #b45309; }
+    .bin.high_fill .face-top { fill: #feefc0; stroke: #b45309; }
+    .bin.near_expiry .face-left { fill: #ffc28f; stroke: #c2410c; stroke-width: 1.35; }
+    .bin.near_expiry .face-right { fill: #f7a86a; stroke: #c2410c; }
+    .bin.near_expiry .face-top { fill: #ffd7b0; stroke: #c2410c; }
+    .bin.near_expiry .face-left, .bin.near_expiry .face-top { filter: none; }
+    .bin.locked .face-left { fill: #ff9aa0; stroke: #b91c1c; stroke-width: 1.35; }
+    .bin.locked .face-right { fill: #f47c84; stroke: #b91c1c; }
+    .bin.locked .face-top { fill: #ffb3b8; stroke: #b91c1c; }
+    .bin.empty .face-left,
+    .bin.empty .face-right,
+    .bin.empty .face-top {
+      fill: rgba(255, 253, 248, 0.55);
+      stroke: #9a9386;
+      stroke-width: 0.9;
+      stroke-dasharray: 3.6 2.8;
+    }
+    .bin.empty.landed .face-left,
+    .bin.empty.landed .face-right,
+    .bin.empty.landed .face-top {
+      fill: rgba(187, 244, 81, 0.6);
+      stroke: #15803d;
+      stroke-dasharray: none;
+      stroke-width: 1.5;
+    }
+    .bin.landed:not(.empty) .face { stroke: #0a0a0b; stroke-width: 1.6; }
+    .bin.selected .face { stroke: #fe308a; stroke-width: 2; }
+    .selection-ring polygon { stroke: #fe308a; filter: none; }
+    .hold-rim polygon { stroke: #e3262f; }
+
+    /* --- Badges & routes ---------------------------------------------- */
+    .badge-layer text { fill: #fffdf8; }
+    .hold-badge rect { fill: #e3262f; stroke: #0a0a0b; stroke-width: 1.1; }
+    .hold-badge .beacon { fill: #0a0a0b; }
+    .near-badge rect { fill: #fe6e00; stroke: #0a0a0b; stroke-width: 1.1; }
+    .near-badge text { fill: #ffffff; }
+    .near-badge { filter: none; }
+    .fill-label rect { fill: #ffffff; stroke: #0a0a0b; stroke-width: 1; }
+    .fill-label text { fill: #0a0a0b; }
+    .picker-line { stroke: #0ea5e9; filter: none; }
+    .picker-label rect { fill: #ffffff; stroke: #0a0a0b; stroke-width: 1; }
+    .picker-label text { fill: #0a0a0b; }
+    .route-primary { stroke: #fe308a; filter: none; }
+    .route-overflow { filter: none; }
+    .route-node { fill: #fe308a; stroke: #0a0a0b; }
+    .route-node.overflow { fill: #fe6e00; stroke: #0a0a0b; }
+    .route-badge rect { fill: #ffffff; stroke: #0a0a0b; stroke-width: 1.1; }
+    .route-badge text { fill: #0a0a0b; }
 """
 
 _COMPONENT_JS = """
@@ -1982,11 +2221,11 @@ _COMPONENT_JS = """
   }
 
   function fillColor(bin) {
-    if (bin.status === "locked") { return "#ef4444"; }
-    if (bin.status === "near_expiry") { return "#fb923c"; }
+    if (bin.status === "locked") { return "#e3262f"; }
+    if (bin.status === "near_expiry") { return "#fe6e00"; }
     if (bin.status === "high_fill" || Number(bin.fill_rate) > 85) { return "#f59e0b"; }
-    if (bin.status === "empty") { return "#475569"; }
-    return "#14b8a6";
+    if (bin.status === "empty") { return "#a8a29e"; }
+    return "#16a34a";
   }
 
   function renderInspector(bin) {
@@ -2132,7 +2371,7 @@ def render_isometric_twin(
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>2.5D Dark Store Twin · {safe_store}</title>
-<style>{_COMPONENT_CSS}</style>
+<style>@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Press+Start+2P&display=swap");{_COMPONENT_CSS}</style>
 </head>
 <body>
 <div class="iso-shell">
@@ -2150,11 +2389,11 @@ def render_isometric_twin(
     <div class="iso-canvas">
       {svg_markup}
       <div class="iso-legend">
-        <span><i class="legend-dot" style="background:#14b8a6"></i>Healthy</span>
-        <span><i class="legend-dot" style="background:#f59e0b"></i>Fill &gt;85%</span>
-        <span><i class="legend-dot" style="background:#fb923c"></i>Near &lt;5d</span>
-        <span><i class="legend-dot" style="background:#ef4444"></i>AUDIT_HOLD</span>
-        <span><i class="legend-dot" style="border:1px dashed #475569;background:transparent"></i>Empty</span>
+        <span><i class="legend-dot" style="background:#16a34a;border:1px solid #0a0a0b"></i>Healthy</span>
+        <span><i class="legend-dot" style="background:#febf03;border:1px solid #0a0a0b"></i>Fill &gt;85%</span>
+        <span><i class="legend-dot" style="background:#fe6e00;border:1px solid #0a0a0b"></i>Near &lt;5d</span>
+        <span><i class="legend-dot" style="background:#e3262f;border:1px solid #0a0a0b"></i>AUDIT_HOLD</span>
+        <span><i class="legend-dot" style="border:1px dashed #9a9386;background:transparent"></i>Empty</span>
       </div>
     </div>
     <aside class="inspector" id="inspector">{inspector_html}</aside>

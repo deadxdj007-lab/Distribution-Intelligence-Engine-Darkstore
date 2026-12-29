@@ -24,6 +24,12 @@ from src.phantom_detection.survival_features import FEATURE_COLUMNS  # noqa: E40
 
 st.set_page_config(page_title="Phantom Inventory Audit Console", page_icon=":material/radar:", layout="wide")
 
+APP_DIR = Path(__file__).resolve().parent
+st.markdown(
+    f"<style>{(APP_DIR / 'styles.css').read_text(encoding='utf-8')}</style>",
+    unsafe_allow_html=True,
+)
+
 CONFIG_PATH = ROOT / "config.yaml"
 
 

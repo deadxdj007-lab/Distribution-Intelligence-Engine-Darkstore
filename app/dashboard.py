@@ -74,16 +74,16 @@ RAW_FILES = (
     "store_inventory",
 )
 
-LP_COLOR = "#14B8A6"
-BASELINE_COLOR = "#F59E0B"
+LP_COLOR = "#FE308A"
+BASELINE_COLOR = "#0EA5E9"
 PLAN_COLORS = {"FEFO LP": LP_COLOR, "Naive Baseline": BASELINE_COLOR}
 
-# Belagavi Control Tower palette
-ROUTE_COLOR = "#14B8A6"
-HUB_ONLINE_COLOR = "#22D3EE"
-HUB_OFFLINE_COLOR = "#B45353"
-STORE_HEALTHY_COLOR = "#22C55E"
-STORE_RISK_COLOR = "#EF4444"
+# Belagavi Control Tower palette (bright playground theme)
+ROUTE_COLOR = "#FE308A"
+HUB_ONLINE_COLOR = "#0EA5E9"
+HUB_OFFLINE_COLOR = "#E3262F"
+STORE_HEALTHY_COLOR = "#16A34A"
+STORE_RISK_COLOR = "#E3262F"
 MAP_CENTER = {"lat": 15.862, "lon": 74.515}
 MAP_ZOOM = 12.1
 # Display heuristic: an MFC is red once this share of its assortment is flagged.
@@ -295,29 +295,43 @@ def format_delta(kpi: str, delta: float) -> str:
 
 def _base_layout(figure: go.Figure, *, height: int = 420) -> go.Figure:
     figure.update_layout(
-        template="plotly_dark",
+        template="plotly_white",
         height=height,
         margin=dict(l=10, r=10, t=50, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#E5E7EB", family="Inter, sans-serif"),
+        colorway=["#FE308A", "#0EA5E9", "#FE6E00", "#16A34A", "#9333EA", "#FEBB03"],
+        font=dict(color="#0A0A0B", family="Archivo, Segoe UI, sans-serif"),
+        title=dict(font=dict(color="#0A0A0B", family="Archivo, Segoe UI, sans-serif")),
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=1.02,
             x=0,
-            bgcolor="rgba(11,15,25,0.55)",
-            bordercolor="rgba(255,255,255,0.08)",
-            borderwidth=1,
-            font=dict(color="#CBD5E1"),
+            bgcolor="rgba(255,255,255,0.9)",
+            bordercolor="#0A0A0B",
+            borderwidth=1.5,
+            font=dict(color="#0A0A0B"),
         ),
         hoverlabel=dict(
-            bgcolor="#0F172A",
-            bordercolor="rgba(20,184,166,0.45)",
-            font=dict(color="#E5E7EB"),
+            bgcolor="#FFFFFF",
+            bordercolor="#0A0A0B",
+            font=dict(color="#0A0A0B"),
         ),
-        xaxis=dict(gridcolor="rgba(148,163,184,0.12)", zerolinecolor="rgba(148,163,184,0.18)"),
-        yaxis=dict(gridcolor="rgba(148,163,184,0.12)", zerolinecolor="rgba(148,163,184,0.18)"),
+        xaxis=dict(
+            gridcolor="rgba(10,10,11,0.08)",
+            zerolinecolor="rgba(10,10,11,0.2)",
+            linecolor="rgba(10,10,11,0.35)",
+            tickfont=dict(color="#27272A"),
+            title_font=dict(color="#0A0A0B"),
+        ),
+        yaxis=dict(
+            gridcolor="rgba(10,10,11,0.08)",
+            zerolinecolor="rgba(10,10,11,0.2)",
+            linecolor="rgba(10,10,11,0.35)",
+            tickfont=dict(color="#27272A"),
+            title_font=dict(color="#0A0A0B"),
+        ),
     )
     return figure
 
@@ -353,16 +367,12 @@ def _helper_caption() -> str:
 
 
 def _page_header(
-    eyebrow: str,
     title_html: str,
     subtitle: str,
     caption: str | None = None,
 ) -> None:
     """Render a consistent page title block across all five pages."""
 
-    st.markdown(
-        f'<div class="tower-eyebrow">{eyebrow}</div>', unsafe_allow_html=True
-    )
     st.markdown(
         f'<div class="tower-title">{title_html}</div>', unsafe_allow_html=True
     )
@@ -426,10 +436,10 @@ def product_label(sku_id: str) -> str:
 optimization_config = config["optimization"]
 
 # ---------------------------------------------------------------------------
-# Top header bar — What-If Simulator popover + active scenario chips
+# Top header bar — What-If Simulator popover
 # ---------------------------------------------------------------------------
-header_left, header_right = st.columns(
-    [4.8, 1.45], vertical_alignment="center"
+_, header_right = st.columns(
+    [6, 1.45], vertical_alignment="center"
 )
 
 with header_right:
@@ -544,20 +554,6 @@ active_scenario_chips = (
     f'<span class="scenario-chip">Freight ×{active_overrides["transport_cost_multiplier"]:.1f}</span>'
     f'<span class="scenario-chip">Outage: {outage_label}</span>'
 )
-
-with header_left:
-    st.markdown(
-        '<div class="tower-banner">'
-        '<div class="banner-left">'
-        '<span class="pulse-dot"></span>'
-        '<span class="banner-text">LIVE · BELAGAVI CLUSTER</span>'
-        "</div>"
-        '<div class="banner-right">'
-        f"{active_scenario_chips}"
-        "</div>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
 
 if scenario_stale:
     st.info(
@@ -785,7 +781,7 @@ def _build_belagavi_map(
                 lat=[hub.latitude, store.latitude],
                 lon=[hub.longitude, store.longitude],
                 mode="lines",
-                line=dict(color=f"rgba(20, 184, 166, {alpha:.2f})", width=width),
+                line=dict(color=f"rgba(254, 48, 138, {alpha:.2f})", width=width),
                 hovertext=[hover, hover],
                 hovertemplate="%{hovertext}<extra></extra>",
                 showlegend=False,
@@ -838,7 +834,7 @@ def _build_belagavi_map(
                 ),
                 text=[row["short"] for row in rows],
                 textposition="top center",
-                textfont=dict(size=11, color="#E5E7EB"),
+                textfont=dict(size=11, color="#0A0A0B", family="Archivo, Segoe UI, sans-serif"),
                 hovertext=[row["hover"] for row in rows],
                 hovertemplate="%{hovertext}<extra></extra>",
                 name=name,
@@ -894,30 +890,30 @@ def _build_belagavi_map(
         )
 
     figure.update_layout(
-        map_style="carto-darkmatter",
+        map_style="carto-positron",
         map=dict(
             center=dict(lat=MAP_CENTER["lat"], lon=MAP_CENTER["lon"]),
             zoom=MAP_ZOOM,
         ),
         height=590,
         margin=dict(l=0, r=0, t=0, b=0),
-        paper_bgcolor="rgba(11,15,25,0)",
-        plot_bgcolor="rgba(11,15,25,0)",
-        font=dict(color="#E5E7EB", family="Inter, sans-serif"),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(color="#0A0A0B", family="Archivo, Segoe UI, sans-serif"),
         legend=dict(
             orientation="h",
             yanchor="bottom",
             y=0.01,
             x=0.01,
-            bgcolor="rgba(11,15,25,0.78)",
-            bordercolor="rgba(255,255,255,0.08)",
-            borderwidth=1,
-            font=dict(color="#CBD5E1", size=11),
+            bgcolor="rgba(255,255,255,0.92)",
+            bordercolor="#0A0A0B",
+            borderwidth=1.5,
+            font=dict(color="#0A0A0B", size=11),
         ),
         hoverlabel=dict(
-            bgcolor="#0F172A",
-            bordercolor="rgba(20,184,166,0.5)",
-            font=dict(color="#E5E7EB"),
+            bgcolor="#FFFFFF",
+            bordercolor="#0A0A0B",
+            font=dict(color="#0A0A0B"),
         ),
         uirevision="belagavi-network",
     )
@@ -936,9 +932,9 @@ RISK_BAND_LABELS: tuple[str, ...] = (
     "AUDIT_HOLD (≥0.85)",
 )
 RISK_BAND_COLORS = {
-    "AUDIT_HOLD (≥0.85)": "#EF4444",
+    "AUDIT_HOLD (≥0.85)": "#E3262F",
     "Watch (0.50–0.85)": "#F59E0B",
-    "Healthy (<0.50)": "#14B8A6",
+    "Healthy (<0.50)": "#16A34A",
 }
 
 
@@ -1056,8 +1052,8 @@ def _phantom_scatter(frame: pd.DataFrame) -> go.Figure:
     )
     figure.update_traces(
         marker=dict(
-            line=dict(width=1.2, color="rgba(8, 12, 20, 0.85)"),
-            opacity=0.9,
+            line=dict(width=1.4, color="rgba(255, 255, 255, 0.95)"),
+            opacity=0.92,
         ),
         hovertemplate=(
             "<b>%{customdata[0]}</b> · %{customdata[1]}<br>"
@@ -1074,11 +1070,11 @@ def _phantom_scatter(frame: pd.DataFrame) -> go.Figure:
     figure.add_hline(
         y=AUDIT_RISK_THRESHOLD,
         line_dash="dash",
-        line_color="#EF4444",
-        line_width=1.6,
+        line_color="#E3262F",
+        line_width=1.8,
         annotation_text=f"AUDIT_HOLD threshold · {AUDIT_RISK_THRESHOLD:.2f}",
         annotation_position="top left",
-        annotation_font=dict(color="#FCA5A5", size=11),
+        annotation_font=dict(color="#B91C1C", size=11),
     )
     figure.update_layout(
         height=460,
@@ -1177,7 +1173,6 @@ def page_belagavi_network() -> None:
     """Belagavi Network — map, hub filter, KPIs, charts and dispatch plan."""
 
     _page_header(
-        "MODULE 00 · MACRO DISTRIBUTION",
         'Belagavi <span class="accent">Network</span>',
         "Dark-map visibility across the Belagavi cluster, the one-click hub "
         "filter, executive KPIs and cost/waste charts, plus the batch-level "
@@ -1446,7 +1441,6 @@ def page_dark_store_twin() -> None:
     """2.5D Dark Store Twin — rack elevation/3D view + live put-away."""
 
     _page_header(
-        "MODULE 01 · MESO SLOTTING",
         '2.5D <span class="accent">Dark Store Twin</span>',
         "A capacity-aware physical twin of every Belagavi dark-store MFC: "
         "4 racks × 6 tiers × 2 bays, heavy-item floor rules, single-SKU purity, "
@@ -1744,7 +1738,6 @@ def page_phantom_radar() -> None:
     """Phantom Radar — camera-free phantom detection + AUDIT_HOLD queue."""
 
     _page_header(
-        "MODULE 02 · MICRO PHANTOM INVENTORY",
         'Phantom <span class="accent">Radar</span>',
         "Camera-free ghost-stock detection from Poisson zero-sale survival "
         "and LightGBM + SHAP risk scoring, ranked into a revenue-at-risk audit "
@@ -1967,7 +1960,6 @@ def page_forecasts_benchmarks() -> None:
     """Forecasts & Benchmarks — risk alerts, forecast explorer, comparison."""
 
     _page_header(
-        "DEMAND INTELLIGENCE · BENCHMARKS",
         'Forecasts &amp; <span class="accent">Benchmarks</span>',
         "Operational risk alerts, a 30-day sales history paired with the "
         "7-day XGBoost scenario forecast, and the full six-KPI FEFO LP vs. "
@@ -2192,7 +2184,7 @@ def page_forecasts_benchmarks() -> None:
                     y=history["units_sold"],
                     mode="lines+markers",
                     name="Historical units sold",
-                    line=dict(color="#94A3B8", width=2),
+                    line=dict(color="#71717A", width=2),
                     marker=dict(size=4),
                 )
             )
@@ -2213,7 +2205,7 @@ def page_forecasts_benchmarks() -> None:
                 mode="lines",
                 line=dict(width=0),
                 fill="tonexty",
-                fillcolor="rgba(15, 118, 110, 0.18)",
+                fillcolor="rgba(254, 48, 138, 0.16)",
                 name="p10–p90 range",
                 hoverinfo="skip",
             )
@@ -2231,9 +2223,10 @@ def page_forecasts_benchmarks() -> None:
         forecast_fig.add_vline(
             x=pair_forecast["date"].min(),
             line_dash="dash",
-            line_color="#94A3B8",
+            line_color="#52525B",
             annotation_text="Forecast window",
             annotation_position="top left",
+            annotation_font=dict(color="#27272A"),
         )
         forecast_fig.update_layout(
             xaxis_title="Date",
@@ -2353,7 +2346,6 @@ def page_system_overview() -> None:
     """Executive landing page — 30-second overview of the control tower."""
 
     _page_header(
-        "CONTROL TOWER · EXECUTIVE OVERVIEW",
         'System <span class="accent">Overview</span>',
         "A closed-loop distribution intelligence engine for the Belagavi "
         "quick-commerce cluster: macro FEFO routing, meso dark-store slotting "
